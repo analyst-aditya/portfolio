@@ -463,6 +463,18 @@
       }
     }
 
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .3;
+      }
+    }
+
     @keyframes modalIn {
       from {
         opacity: 0;
@@ -514,8 +526,8 @@
     .shimmer {
       background: linear-gradient(90deg, #ccd6f6 0%, var(--teal) 45%, #ccd6f6 80%);
       background-size: 200% auto;
-      background-clip: text;
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shimmer 3s linear infinite;
     }
@@ -941,7 +953,7 @@
           <div class="mono" style="color:var(--muted);font-size:11px;margin-top:4px;">Certifications</div>
         </div>
         <div>
-          <div class="statnum">3</div>
+          <div class="statnum">4</div>
           <div class="mono" style="color:var(--muted);font-size:11px;margin-top:4px;">Projects Built</div>
         </div>
         <div>
@@ -1191,12 +1203,28 @@
           </div>
         </div>
 
-        <!-- ── More Coming Soon card ── -->
-        <div class="pcard" style="border-style:dashed;border-color:rgba(15,244,198,.15);background:rgba(15,244,198,.02);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;gap:10px;">
-          <span style="font-size:32px;opacity:.4;">&#x2B;</span>
-          <p class="mono" style="color:var(--muted);font-size:11px;letter-spacing:1.5px;">MORE COMING SOON</p>
-          <p style="color:var(--muted);font-size:12px;line-height:1.6;max-width:180px;">New projects in ML &amp; AI are currently in progress</p>
+        <!-- ── IPL Analytics Dashboard ── -->
+        <a href="https://analyst-aditya.github.io/ipl-analytics-dashboard/" target="_blank" rel="noopener" style="text-decoration:none;display:block;">
+        <div class="pcard" style="cursor:pointer;height:100%;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
+            <span style="font-size:28px;">&#x1F3CF;</span>
+            <span class="mono" style="color:var(--muted);font-size:12px;">Live App &#x2197;</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:700;color:#e6f1ff;margin-bottom:9px;">IPL Analytics Dashboard</h3>
+          <p style="color:#8892b0;font-size:13px;line-height:1.75;margin-bottom:18px;">Interactive IPL 2008–2025 analytics dashboard with team &amp; player performance stats, match results, win-rate charts, and season-wise filters — all rendered live in the browser.</p>
+          <div style="border-top:1px solid var(--border);padding-top:14px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+              <span class="ttag">JavaScript</span>
+              <span class="ttag">Chart.js</span>
+              <span class="ttag">HTML/CSS</span>
+              <span class="ttag">GitHub Pages</span>
+            </div>
+            <div style="background:rgba(15,244,198,.04);border-radius:6px;padding:7px 12px;">
+              <p style="font-size:11px;color:var(--muted);">&#x2756; 2008–2025 data &nbsp;&nbsp;&#x2756; Season filters &nbsp;&nbsp;&#x2756; Live charts</p>
+            </div>
+          </div>
         </div>
+        </a>
       </div>
 
       <div style="margin-top:32px;text-align:center;">
@@ -1602,27 +1630,12 @@
     });
     function submitHire(e) {
       e.preventDefault();
-      var name = document.getElementById('hf-name').value.trim();
-      var email = document.getElementById('hf-email').value.trim();
-      var subject = document.getElementById('hf-subject').value.trim();
-      var msg = document.getElementById('hf-message').value.trim();
-      if (!name || !email || !subject || !msg) {
-        alert('Please fill in all fields before sending.');
-        return;
-      }
-
-      var body = 'Hi Aditya,%0D%0A%0D%0A'
-        + 'Name: ' + encodeURIComponent(name) + '%0D%0A'
-        + 'Email: ' + encodeURIComponent(email) + '%0D%0A%0D%0A'
-        + encodeURIComponent(msg) + '%0D%0A';
-      var mailtoLink = 'mailto:adaditya838@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + body;
-      var tempLink = document.createElement('a');
-      tempLink.href = mailtoLink;
-      tempLink.style.display = 'none';
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      document.body.removeChild(tempLink);
-
+      var name = document.getElementById('hf-name').value;
+      var email = document.getElementById('hf-email').value;
+      var subject = document.getElementById('hf-subject').value;
+      var msg = document.getElementById('hf-message').value;
+      window.location.href = 'mailto:adaditya838@gmail.com?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent('Hi Aditya,Name: ' + name + 'Email: ' + email + '' + msg);
       document.getElementById('hire-form').style.display = 'none';
       document.getElementById('hire-ok').style.display = 'block';
       setTimeout(closeModal, 3500);
@@ -1654,7 +1667,7 @@
       } catch (err) {
         // Fallback: open email client
         var fd = new FormData(document.getElementById('cf-form'));
-        var body = 'Name: ' + (fd.get('name') || '') + '\nEmail: ' + (fd.get('email') || '') + '\n\n' + (fd.get('message') || '');
+        var body = 'Name: ' + (fd.get('name') || '') + '' + 'Email: ' + (fd.get('email') || '') + + (fd.get('message') || '');
         window.location.href = 'mailto:adaditya838@gmail.com?subject='
           + encodeURIComponent(fd.get('subject') || 'Portfolio Contact')
           + '&body=' + encodeURIComponent(body);
